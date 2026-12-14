@@ -5,7 +5,7 @@ import kotlin.math.absoluteValue
 
 fun formatFileSize(sizeBytes: Long): String {
   val prefix = if (sizeBytes < 0) "-" else ""
-  var result: Long = sizeBytes.absoluteValue
+  var result = sizeBytes.toDouble().absoluteValue
   var suffix = "B"
   if (result > 900) {
     suffix = "KB"
@@ -27,7 +27,7 @@ fun formatFileSize(sizeBytes: Long): String {
     suffix = "PB"
     result /= 1024
   }
-  return "$prefix$result $suffix"
+  return "$prefix${DecimalFormat("0.##").format(result)} $suffix"
 }
 
 fun numberFormatter(n: Int) = DecimalFormat("#,###").format(n).replace(",", ".")
