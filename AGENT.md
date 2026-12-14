@@ -84,6 +84,7 @@ If a new feature needs a UI pattern not covered in `DESIGN.md`, create a minimal
 
 ### Conventions worth following
 
+- **File-size labels:** `ui/utils/StringUtils.kt:formatFileSize` keeps fractional values during binary unit conversion and displays up to two locale-aware decimal places without trailing zeros. Keep its existing unit labels and cover unit transitions in `StringUtilsTest` so nonzero cache sizes never truncate to `0 GB`.
 - Kotlin official style: `val` over `var`, data classes for simple holders,
   sealed classes/interfaces for UI/playback state.
 - New dependency versions go in `gradle/libs.versions.toml`
